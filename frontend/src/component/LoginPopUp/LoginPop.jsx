@@ -1,0 +1,34 @@
+import React, { useState } from 'react'
+import './Loginpop.css'
+import { assets } from '../../assets/assets'
+const Loginpop = ({setShowLogin}) => {
+
+    const [currState, setCurrState] = useState("Login")
+
+  return (
+    <div className='loginPop'>
+      <form className="loginPopContainer">
+        <div className="login-title">
+          <h2>{currState}</h2>
+          <img onClick={()=>setShowLogin(false)} src={assets.cross_icon} alt="" />
+        </div>
+        <div className="login-input">
+          {currState==="Login"?<></>:<input type='text' placeholder='Enter Name' required/>}
+          <input type='email' placeholder='Enter Email'required/>
+          <input type='password' placeholder='Enter Password' required/>
+        </div>
+        <button>{currState=="Sign Up"?"Create An Account":"Login"}</button>
+        <div className="login-condition">
+          <input type="checkbox" required />
+          <p>By continue, I agree to the term and condition</p>
+        </div>
+        {currState==="Login"
+        ?<p>Create a new account? <span onClick={()=>setCurrState("Sign Up")}>Click here</span></p>
+        :<p>Already have an account? <span onClick={()=>setCurrState("Login")}>Login here</span></p>
+        }
+      </form>
+    </div>
+  )
+}
+
+export default Loginpop

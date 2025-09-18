@@ -1,0 +1,59 @@
+.header{
+    height: 34vw;
+    margin: 30px auto;
+    background: url('/header_img.png') no-repeat;
+    background-size: contain;
+    position: relative;
+}
+.headerCom{
+    position: absolute;
+    left: 6vw;
+    bottom: 10%;
+    max-width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5vw;
+    align-items: start;
+    animation: fadeIn 2s ease-in;
+}
+.headerCom h2{
+    font-size: max(4.5vw, 22px);
+    font-weight: 500;
+    color: white;
+}
+.headerCom p{
+    font-size: 1vw;
+    color: white;
+    line-height: 1.5;
+}   
+
+.headerCom button{
+    padding: 0.8vw 1.5vw;
+    font-size: 1vw;
+    border: none;
+    outline: none;
+    background-color: 747474;
+    color: 333;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 1vw;
+}
+
+
+@media (max-width:1050px) {
+    .headerCom{
+        max-width: 45%;
+    }
+}
+
+@media (max-width:750px) {
+    .headerCom{
+        max-width: 65%;
+    }
+    .headerCom p{
+        display: none;
+    }
+    .headerCom button{
+        padding: 2vw 4vw;
+    }
+}
